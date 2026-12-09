@@ -1,0 +1,306 @@
+<!doctype html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseWorks AI</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+  <body>
+    <header class="topbar hidden">
+      <strong>PulseWorks AI</strong>
+      <span id="environment-label">Development</span>
+    </header>
+
+    <main>
+      <section id="login-screen" class="auth-screen">
+        <form id="login-form" class="panel auth-card">
+          <p class="eyebrow">YOUR TEAM WORKSPACE</p>
+          <h1>Log in</h1>
+
+          <label for="login-email">Email</label>
+          <input id="login-email" name="email" type="email" required />
+
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" required />
+
+          <p id="login-message" class="message" role="status"></p>
+          <button class="primary-button" type="submit">Log in</button>
+
+          <p class="auth-switch">
+            Don’t have an account?
+            <button id="show-signup" class="text-button" type="button">Sign up</button>
+          </p>
+        </form>
+      </section>
+
+      <section id="signup-screen" class="auth-screen hidden">
+        <form id="signup-form" class="panel auth-card">
+          <p class="eyebrow">YOUR TEAM WORKSPACE</p>
+          <h1>Create your account</h1>
+
+          <label for="signup-name">Name</label>
+          <input id="signup-name" name="name" required />
+
+          <label for="signup-email">Email</label>
+          <input id="signup-email" name="email" type="email" required />
+
+          <label for="signup-password">Password</label>
+          <input id="signup-password" name="password" type="password" minlength="8" required />
+          <small>Use at least 8 characters.</small>
+
+          <p id="signup-message" class="message" role="status"></p>
+          <button class="primary-button" type="submit">Create account</button>
+
+          <p class="auth-switch">
+            Already have an account?
+            <button id="show-login" class="text-button" type="button">Log in</button>
+          </p>
+        </form>
+      </section>
+
+      <section id="dashboard-screen" class="hidden">
+        <header class="app-header">
+          <a class="brand" href="#"><span class="brand-mark">PW</span><span class="brand-copy"><strong>PulseWorks</strong><small>AI Workspace</small></span></a>
+          <label class="top-search"><span>⌕</span><input id="search-input" type="search" placeholder="Search tasks..." /></label>
+          <div class="header-actions">
+            <button class="icon-button" type="button" aria-label="Notifications">♧</button>
+            <span class="user-avatar" id="user-avatar">U</span>
+            <span class="account-label"><strong id="current-user"></strong><small id="current-email"></small></span>
+            <button id="logout-button" class="secondary-button" type="button">Log out</button>
+          </div>
+        </header>
+
+        <div class="page-layout">
+          <aside class="panel sidebar">
+            <h2 id="workspace-title">Workspace</h2>
+            <button class="nav-button active" data-page="tasks-page" type="button">Tasks</button>
+            <button class="nav-button" data-page="analytics-page" type="button">Analytics</button>
+            <button class="nav-button" data-page="settings-page" type="button">Settings</button>
+            <button class="nav-button" data-page="admin-page" type="button">Admin</button>
+            <button class="nav-button" data-page="assistant-page" type="button">AI Assistant</button>
+            <button class="nav-button" data-page="users-page" type="button">Users</button>
+          </aside>
+
+          <div class="content-area">
+            <section id="tasks-page" class="app-page">
+              <div class="page-heading">
+                <div>
+                  <p class="eyebrow">Workspace dashboard</p>
+                  <h1>Tasks</h1>
+                </div>
+                <button id="new-task-button" class="primary-button" type="button">+ New task</button>
+              </div>
+
+              <section id="workspace-setup" class="panel workspace-create-card hidden">
+                <h2>Create a workspace</h2>
+                <p class="muted">Create a workspace before adding tasks.</p>
+                <form id="workspace-form">
+                  <label for="workspace-name">Workspace name</label>
+                  <div class="workspace-create-row">
+                    <input id="workspace-name" name="name" maxlength="100" required placeholder="e.g. Product team" />
+                    <button id="workspace-submit" class="primary-button" type="submit" disabled>Create Workspace</button>
+                  </div>
+                  <p id="workspace-message" class="message" role="alert"></p>
+                </form>
+              </section>
+
+              <section id="task-panel" class="panel task-panel hidden">
+                <div class="toolbar">
+                  <div>
+                    <h2>Task board</h2>
+                    <p id="task-count" class="muted"></p>
+                  </div>
+                </div>
+
+                <div class="filters" aria-label="Filter tasks by status">
+                  <button class="filter-button active" data-filter="All" type="button">All</button>
+                  <button class="filter-button" data-filter="To do" type="button">To do</button>
+                  <button class="filter-button" data-filter="Doing" type="button">Doing</button>
+                  <button class="filter-button" data-filter="Done" type="button">Done</button>
+                </div>
+
+                <p id="dashboard-message" class="message" role="status"></p>
+                <div id="task-list" class="task-grid"></div>
+                <p id="empty-message" class="empty-state hidden">No matching tasks yet.</p>
+              </section>
+            </section>
+
+            <section id="analytics-page" class="app-page hidden">
+              <p class="eyebrow">YOUR WORKSPACE</p>
+              <h1>Analytics</h1>
+              <p class="muted">A summary of your current tasks.</p>
+
+              <div class="analytics-grid">
+                <article class="panel analytics-card">
+                  <h2>Total tasks</h2>
+                  <strong id="analytics-total">0</strong>
+                </article>
+                <article class="panel analytics-card">
+                  <h2>To do</h2>
+                  <strong id="analytics-todo">0</strong>
+                </article>
+                <article class="panel analytics-card">
+                  <h2>Doing</h2>
+                  <strong id="analytics-doing">0</strong>
+                </article>
+                <article class="panel analytics-card">
+                  <h2>Done</h2>
+                  <strong id="analytics-done">0</strong>
+                </article>
+                <article class="panel analytics-card">
+                  <h2>High priority</h2>
+                  <strong id="analytics-high">0</strong>
+                </article>
+              </div>
+              <p id="analytics-message" class="muted"></p>
+            </section>
+
+            <section id="settings-page" class="app-page hidden">
+              <p class="eyebrow">YOUR WORKSPACE</p>
+              <h1>Settings</h1>
+              <p class="muted">Account details for this session.</p>
+
+              <section class="panel settings-card">
+                <h2>Account</h2>
+                <p><strong>Name:</strong> <span id="settings-name">—</span></p>
+                <p><strong>Email:</strong> <span id="settings-email">—</span></p>
+                <p><strong>Environment:</strong> <span id="settings-environment">Development</span></p>
+              </section>
+            </section>
+
+            <section id="admin-page" class="app-page hidden">
+              <p class="eyebrow">WORKSPACE CONTROL</p>
+              <h1>Admin</h1>
+              <p class="muted">Manage this workspace and its membership.</p>
+              <section class="panel settings-card admin-card">
+                <h2>Workspace access</h2>
+                <p><strong>Workspace:</strong> <span id="admin-workspace-name">—</span></p>
+                <p><strong>Owner:</strong> <span id="admin-workspace-owner">—</span></p>
+                <p><strong>Your access:</strong> <span id="admin-workspace-role">Member</span></p>
+                <p id="admin-note" class="muted"></p>
+                <button id="admin-open-users" class="primary-button" type="button">Manage members</button>
+              </section>
+            </section>
+
+            <section id="users-page" class="app-page hidden">
+              <p class="eyebrow">WORKSPACE PEOPLE</p>
+              <h1>Users</h1>
+              <p class="muted">People who can work on this workspace’s tasks.</p>
+              <section class="panel settings-card members-card">
+                <h2>Members</h2>
+                <p id="members-message" class="message" role="status"></p>
+                <ul id="member-list" class="member-list"></ul>
+                <form id="member-form" class="member-form">
+                  <label for="member-email">Add an existing account</label>
+                  <div class="member-form-row">
+                    <input id="member-email" type="email" placeholder="teammate@example.com" required />
+                    <button id="member-submit" class="primary-button" type="submit">Add member</button>
+                  </div>
+                  <small>The person must sign up first. They can then log in to see this shared workspace.</small>
+                </form>
+              </section>
+            </section>
+
+            <section id="assistant-page" class="app-page hidden">
+              <p class="eyebrow">PULSEWORKS AI</p>
+              <h1>AI Assistant</h1>
+              <p class="muted">Turn task notes into a clear summary and next steps.</p>
+              <section class="panel assistant-card">
+                <form id="assistant-form">
+                  <label for="assistant-input">What should I help you with?</label>
+                  <textarea id="assistant-input" rows="7" maxlength="10000" required placeholder="Paste a task description, project notes, or a plan..."></textarea>
+                  <div class="form-actions"><span id="assistant-status" class="muted"></span><button id="assistant-submit" class="primary-button" type="submit">Analyse with AI</button></div>
+                </form>
+                <div id="assistant-result" class="assistant-result hidden"></div>
+              </section>
+            </section>
+          </div>
+
+          <aside class="panel activity-panel">
+            <h2>Activity</h2>
+            <p class="muted">Activity updates will appear here in a later step.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="create-screen" class="form-page hidden">
+        <form id="task-form" class="panel form-card">
+          <p class="eyebrow">TASKS</p>
+          <h1>New task</h1>
+
+          <label for="task-title">Title</label>
+          <input id="task-title" name="title" minlength="3" maxlength="120" required />
+
+          <label for="task-description">Description</label>
+          <textarea id="task-description" name="description" maxlength="2000" rows="4"></textarea>
+
+          <div class="form-row">
+            <div>
+              <label for="task-status">Status</label>
+              <select id="task-status" name="status">
+                <option>To do</option>
+                <option>Doing</option>
+                <option>Done</option>
+              </select>
+            </div>
+            <div>
+              <label for="task-priority">Priority</label>
+              <select id="task-priority" name="priority">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+              </select>
+            </div>
+            <div>
+              <label for="task-date">Due date</label>
+              <input id="task-date" name="dueDate" type="date" />
+            </div>
+          </div>
+
+          <p id="task-message" class="message" role="status"></p>
+          <div class="form-actions">
+            <button id="cancel-task" class="secondary-button" type="button">Cancel</button>
+            <button class="primary-button" type="submit">Save task</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="detail-screen" class="form-page hidden">
+        <div class="detail-layout">
+          <section class="panel detail-card">
+            <button id="back-to-tasks" class="text-button" type="button">← Back to tasks</button>
+            <p class="eyebrow">TASK DETAILS</p>
+            <h1 id="detail-title"></h1>
+            <div id="detail-badges" class="badges"></div>
+            <p id="detail-description" class="detail-description"></p>
+
+            <h2>Attachments</h2>
+            <input id="attachment-input" type="file" accept=".png,.jpg,.jpeg,.pdf" />
+            <p class="muted">Demo only: selected files are not uploaded.</p>
+            <ul id="attachment-list"></ul>
+          </section>
+
+          <aside>
+            <section class="panel detail-card">
+              <h2>Task summary</h2>
+              <button id="summarize-button" class="primary-button" type="button">Summarise</button>
+              <p id="summary-text" class="muted"></p>
+            </section>
+
+            <section class="panel detail-card">
+              <h2>Ask your documents</h2>
+              <form id="question-form">
+                <label for="question-input">Question</label>
+                <input id="question-input" required placeholder="Type a question" />
+                <button class="primary-button" type="submit">Ask</button>
+              </form>
+              <p id="question-answer" class="muted">Document Q&amp;A is a demo placeholder.</p>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
