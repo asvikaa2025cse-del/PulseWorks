@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import wsUserMap from "../src/models/wsUserMap.js";
+import wsUserMap from "../models/wsUserMap.js";
 
 test("wsUserMap stores and retrieves a socket by user ID", () => {
   const socket = { readyState: 1 };

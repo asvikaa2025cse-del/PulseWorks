@@ -1,7 +1,7 @@
 import logger from "../config/logger.js";
 import wsUserMap from "../models/wsUserMap.js";
 import { authenticateSocket } from "./socketAuth.js";
-import { broadcastToWorkspace, joinWorkspace, leaveWorkspace, removeSocketFromWorkspaces } from "../socket/workspace.js";
+import { broadcastToWorkspace, joinWorkspace, leaveWorkspace, removeSocketFromWorkspaces } from "./workspace.js";
 
 function send(socket, message) {
   if (socket.readyState === 1) socket.send(JSON.stringify(message));

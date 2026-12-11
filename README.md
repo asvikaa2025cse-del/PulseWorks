@@ -65,3 +65,15 @@ The website uses `VITE_API_URL` (default `http://localhost:3000/api`). The API u
 - `PATCH /api/tasks/:id` — change an owned task's status
 
 The API currently uses bearer tokens stored in the current browser tab, matching the existing server middleware. HttpOnly cookies and workspace roles are later blueprint work.
+
+## Run with Docker Compose
+
+1. Make sure Docker Desktop is open and running.
+2. Create `backend/.env` from `backend/.env.example` and set a private `JWT_SECRET`. Compose starts a local MongoDB container for the backend.
+3. From the project root, start both containers:
+
+```sh
+docker compose up --build
+```
+
+Open `http://localhost:5173` for the website. The API is available at `http://localhost:3000`. MongoDB data is stored in a persistent Docker volume. Stop the containers with `Ctrl+C`, or run `docker compose down` from another terminal. To also delete the local database contents, run `docker compose down -v`.
