@@ -13,8 +13,25 @@ import { attachWebSocketServer } from "./sockets/socket.js";
 
 const app = express();
 const port = process.env.PORT || 3000;
+const allowedFrontendOrigins = new Set(
+  (process.env.FRONTEND_URL || "http://localhost:5173")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean)
+);
 
-app.use(cors({ origin: process.env.FRONTEND_URL || "http://localhost:5173" }));
+app.use(cors({
+  origin(origin, callback) {
+    const isPulseWorksVercelDeployment =
+      origin && /^https:\/\/pulseworks-backend(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(origin);
+
+    if (!origin || allowedFrontendOrigins.has(origin) || isPulseWorksVercelDeployment) {
+      return callback(null, true);
+    }
+
+    return callback(new Error(`Origin ${origin} is not allowed by CORS.`));
+  }
+}));
 app.use(express.json());
 app.use((req, _res, next) => {
   logger.info("HTTP request", { method: req.method, path: req.path });

@@ -182,4 +182,20 @@ body{background:#f2f5f1}
 .assistant-card textarea{width:100%;resize:vertical;line-height:1.6}
 .assistant-result{margin-top:22px;padding:20px;border-left:4px solid #9cbf61;border-radius:12px;background:#f0f5e9;white-space:pre-wrap;line-height:1.7}
 .activity-panel{display:none}
+.form-page{min-height:100vh;padding:clamp(24px,6vh,64px) 18px;display:grid;place-items:start center;background:radial-gradient(ellipse at 15% 10%,#dce9d4 0,transparent 36%),linear-gradient(135deg,#f1f5ef,#e9efeb)}
+.form-card{width:min(720px,100%);padding:clamp(24px,5vw,42px);border-radius:24px}
+.form-card>.eyebrow{margin:0 0 10px;color:#55806f;letter-spacing:.1em}
+.form-card>h1{margin:0 0 28px;color:#173c34;font:800 clamp(28px,4vw,36px)/1.15 Manrope,"Segoe UI",sans-serif;letter-spacing:-.04em}
+.form-card>label,.form-row label{display:block;margin:0 0 16px;color:#52647c;font-size:13px;font-weight:700}
+.form-card>input,.form-card>textarea,.form-row input,.form-row select{display:block;width:100%;min-width:0;min-height:48px;margin-top:8px;padding:11px 13px;border:1px solid #d9e3d8;border-radius:12px;background:#f9fbf8;color:#273b34;font:400 14px Inter,"Segoe UI",Arial,sans-serif}
+.form-card>textarea{min-height:120px;resize:vertical;line-height:1.5}
+.form-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:2px}
+.form-row>div{min-width:0}
+.form-row label{margin-bottom:8px}
+.form-card .message{min-height:18px;margin:2px 0 8px}
+.form-card .form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+.form-card .primary-button,.form-card .secondary-button{min-height:46px;padding:0 20px;border-radius:12px}
+.form-card .primary-button{border:0;background:#1c6554}
+.form-card .primary-button:hover{background:#164f42}
+@media(max-width:640px){.form-page{padding:18px 12px;place-items:start center}.form-card{padding:23px 18px;border-radius:19px}.form-row{grid-template-columns:1fr;gap:0}.form-card .form-actions>*{flex:1}}
 @media(max-width:800px){#dashboard-screen>.app-header{grid-template-columns:1fr auto;padding:12px 16px}.page-layout{grid-template-columns:1fr}#dashboard-screen .sidebar{display:flex;gap:5px;overflow-x:auto;padding:10px}.nav-button{width:auto;flex:0 0 auto;padding:0 13px;white-space:nowrap}.content-area{padding:22px 15px}.page-heading{align-items:flex-start}.workspace-create-card{margin-top:20px;padding:25px}.workspace-create-row,.member-form-row{grid-template-columns:1fr;display:grid}.member-form-row .primary-button{min-height:44px}.task-panel{padding:16px}.task-grid{grid-template-columns:1fr}.analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.auth-card{padding:27px}.detail-layout{grid-template-columns:1fr}.detail-layout>.detail-card{padding:25px}.detail-layout>aside{grid-template-columns:1fr}.detail-layout>aside .detail-card{padding:22px}}
