@@ -26,8 +26,7 @@ services:
 
   frontend:
     build:
-      context: ./backend
-    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+      context: ./frontend
     environment:
       VITE_API_URL: http://localhost:3000/api
     ports:

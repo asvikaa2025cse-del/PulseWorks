@@ -1,12 +1,12 @@
 # PulseWorks AI
 
-PulseWorks is a team task workspace. This stage follows the first two build days in the project blueprint: reliable local setup and a responsive React dashboard shell.
+PulseWorks is a team task workspace with a Vite frontend and an Express/MongoDB backend. The two apps live in separate `frontend/` and `backend/` folders.
 
 ## What is included in this stage
 
 - A setup guide and safe `.env.example` for local development (Day 1).
 - A dynamic application/environment banner (Day 1).
-- A responsive React workspace with a navbar, sidebar, task cards, status filters, search, and a small task creation panel (Day 2).
+- A responsive workspace with a navbar, sidebar, task cards, status filters, search, and a task creation panel.
 - The existing Express API, MongoDB models, and login/signup flow. The dashboard reads and writes tasks through the API.
 - User-provided task text is rendered as React text, so it is not interpreted as HTML.
 
@@ -19,42 +19,45 @@ Analytics, settings, live activity, file uploads, and AI are later blueprint ste
 
 ## First-time setup
 
-1. Open a terminal in the `backend` folder.
-2. Install the packages with `npm install`.
-3. Copy `.env.example` to `.env` and fill in `MONGODB_URI` and a private random `JWT_SECRET`.
-4. Start the API in one terminal with `npm run server`.
-5. In a second terminal, start the website with `npm run dev`.
-6. Open the local address Vite prints (usually `http://localhost:5173`). Create an account or log in; both take you to the task board.
+1. In a terminal, go to `backend/`, run `npm install`, and copy `backend/.env.example` to `backend/.env`.
+2. Set `MONGODB_URI`, a private random `JWT_SECRET`, and `FRONTEND_URL=http://localhost:5173` in `backend/.env`.
+3. Start the API from `backend/` with `npm run server`.
+4. In a second terminal, go to `frontend/`, run `npm install`, and copy `frontend/.env.example` to `frontend/.env`.
+5. Start the website from `frontend/` with `npm run dev`.
+6. Open the local address Vite prints (usually `http://localhost:5173`).
 
 Do not share `.env` or commit it to Git. If your database password contains URL-reserved characters, URL-encode them in the connection string. In Atlas, allow your current development IP address in Network Access and make sure the database user has access to the selected database.
 
 ## Useful commands
 
-Run these from `backend`:
+Run backend commands from `backend/`:
 
 ```sh
-npm run dev       # Start the React/Vite website
 npm run server    # Start the local Express API with automatic restart
-npm run build     # Build the website for production
+npm test          # Run backend Jest tests
 npm start         # Start the API without the development watcher
 ```
 
-The website uses `VITE_API_URL` (default `http://localhost:3000/api`). The API uses `PORT` (default `3000`) and allows the origin in `FRONTEND_URL` (default `http://localhost:5173`). Restart the API after changing `.env`.
+Run frontend commands from `frontend/`:
 
-## First two build days
+```sh
+npm run dev       # Start the Vite website
+npm run build     # Build the website for production
+npm run preview   # Preview the production build locally
+```
 
-### Day 1 — Platform foundation
+The website reads `VITE_API_URL` (local value: `http://localhost:3000/api`). The API uses `PORT` (default `3000`) and allows the origin in `FRONTEND_URL` (local value: `http://localhost:5173`). Restart the API after changing its `.env` file; rebuild the frontend after changing its `.env` file.
 
-- Clone/open the project and install its dependencies.
-- Configure private values through `.env`; `.env.example` lists the required keys without real credentials.
-- The header shows `PulseWorks AI` and the current Vite environment (`development` or `production`).
+## Deployment folders
 
-### Day 2 — React and UI security
+- **Vercel frontend:** set Root Directory to `frontend/`, Build Command to `npm run build`, and Output Directory to `dist`. Set `VITE_API_URL` to the Render backend URL ending in `/api`.
+- **Render backend:** set Root Directory to `backend/` and use its `Dockerfile`. Set `MONGODB_URI`, `JWT_SECRET`, and `FRONTEND_URL` in the Render environment.
 
-- The dashboard is built from React components and adapts to phone, tablet, and desktop widths.
-- The navbar identifies the app and current user; the sidebar provides workspace navigation; task cards show status, priority and due date.
-- Login and signup lead into the task board. Task data is fetched from the Express API.
-- React renders names and task descriptions as text. No raw HTML injection is used for user content.
+## Frontend and UI safety
+
+- The Vite website lives in `frontend/`; the Express API, MongoDB models, and sockets live in `backend/`.
+- The interface adapts to phone, tablet, and desktop widths. Login and signup lead into the task board.
+- User-provided text is escaped before it is inserted into the task interface.
 
 ## API routes used by this stage
 
